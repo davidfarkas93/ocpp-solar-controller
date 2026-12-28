@@ -1,0 +1,19 @@
+# Merge with the existing private Compose file for a controlled LAN cutover.
+# The historical service key preserves the deployment identity.
+services:
+  ocpp-observer:
+    build: !reset null
+    image: ${SOLAR_CONTROLLER_IMAGE:?Set a verified local image or digest}
+    pull_policy: never
+    environment:
+      OCPP_REQUIRE_RESTORE: "1"
+      OCPP_AUTH_MODE: trusted-client
+      OCPP_ALLOWED_ID_TAGS: ""
+      OCPP_TRANSPORT: legacy-plaintext
+      MQTT_TRANSPORT: legacy-plaintext
+    volumes:
+      - type: bind
+        source: ${SOLAR_CONTROLLER_DATA:?Set a fresh restored working copy}
+        target: /data
+        bind:
+          create_host_path: false

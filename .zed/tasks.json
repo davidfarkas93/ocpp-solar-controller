@@ -1,0 +1,86 @@
+[
+  {
+    "label": "OCPP: Check all • Python",
+    "command": "sh scripts/check.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Sync locked environment",
+    "command": "uv sync --locked",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Run all tests",
+    "command": "sh test.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Ruff • lint",
+    "command": "uv run --locked ruff check .",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Ruff • format",
+    "command": "uv run --locked ruff format .",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Build wheel and source archive",
+    "command": "uv build --no-sources",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: CLI • version",
+    "command": "uv run --locked ocpp-solar-controller --version",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Start local simulator listener",
+    "command": "sh scripts/simulator.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Docker • build",
+    "command": "sh scripts/docker.sh build",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Docker • OCPP and MQTT tests",
+    "command": "sh scripts/docker.sh test",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Docker • TLS tests",
+    "command": "sh scripts/docker.sh tls",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "OCPP: Compose • validate and build",
+    "command": "sh scripts/docker.sh compose",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]

@@ -1,0 +1,33 @@
+name: Controller checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan history
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact=100 "$GITHUB_WORKSPACE"
+      - name: Install uv
+        run: pipx install uv==0.14.0
+      - name: Lint, test and package
+        run: sh scripts/check.sh
+      - name: Validate isolated Compose service
+        run: docker compose config --quiet
+      - name: Docker, MQTT and OCPP
+        run: sh scripts/docker.sh test
+      - name: Mutual TLS
+        run: sh scripts/docker.sh tls

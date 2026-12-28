@@ -1,0 +1,15 @@
+name: ocpp-solar-controller
+services:
+  controller:
+    build: .
+    image: ocpp-solar-controller:local
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    volumes:
+      - simulator-data:/data
+volumes:
+  simulator-data:

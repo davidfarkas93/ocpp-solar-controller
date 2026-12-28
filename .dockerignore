@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!ocpp_solar_controller/
+!ocpp_solar_controller/*.py
+!tests/
+!tests/*.py
+**/__pycache__/
+**/*.pyc
