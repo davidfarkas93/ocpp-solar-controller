@@ -9,3 +9,7 @@ Keep imports inert. Preserve transaction ownership, restart recovery, stop handl
 and atomic energy accounting. Document behavior changes in docs/control.md.
 Keep credentials, private deployment details and runtime state outside Git.
 Do not commit .venv, dist, caches or generated certificates. Commit uv.lock.
+
+## Editor tasks
+
+Open Zed’s task picker and run `OCPP: Check all • Python` for the standard check. The command source is [.zed/tasks.json](.zed/tasks.json). Agents should inspect the selected task and run its command from this directory. Keep command changes in that file. Do not start deployment or hardware tasks as part of verification.
